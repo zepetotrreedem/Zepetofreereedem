@@ -1,0 +1,118 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zepeto Free Gem Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+        .emoji-blast {
+            font-size: 80px;
+            animation: pop 0.4s ease-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .hidden-content {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container" class="card p-8 w-11/12 max-w-md text-center">
+        <!-- Başlangıç Arayüzü -->
+        <div id="promo-ui">
+            <div class="mb-4">
+                <img src="https://img.icons8.com/color/96/diamond--v1.png" alt="Zepeto Gem" class="mx-auto mb-2">
+                <h1 class="text-2xl font-bold text-purple-700">Ücretsiz 8 Gem!</h1>
+                <p class="text-gray-600 text-sm mt-2">Zepeto hesabına anında 8 Gem eklemek için kullanıcı adını gir.</p>
+            </div>
+            
+            <div class="space-y-4">
+                <input type="text" id="username" placeholder="Zepeto Kullanıcı Adı" 
+                    class="w-full px-4 py-3 rounded-lg border-2 border-purple-200 focus:border-purple-500 outline-none transition-all">
+                
+                <button onclick="triggerTroll()" id="claim-btn"
+                    class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-lg shadow-lg transform active:scale-95 transition-all">
+                    GEM'LERİ AL
+                </button>
+            </div>
+            <p class="text-xs text-gray-400 mt-4 italic">Sadece sınırlı bir süre için geçerlidir.</p>
+        </div>
+
+        <!-- Trol Arayüzü -->
+        <div id="troll-ui" class="hidden-content">
+            <div class="emoji-blast">🖕</div>
+            <h2 class="text-3xl font-black text-red-600 mt-4">YAKALANDIN!</h2>
+            <div class="mt-6 p-4 bg-gray-100 rounded-xl border-l-4 border-red-500">
+                <p class="text-lg font-semibold text-gray-800">Her boku beleşe yapmaya çalışmayın...</p>
+                <p class="text-xl font-bold text-purple-700 mt-2">GİT ÇALIŞ!</p>
+            </div>
+            <button onclick="location.reload()" class="mt-6 text-sm text-gray-500 underline">Tekrar dene (Belki bu sefer olur?)</button>
+        </div>
+    </div>
+
+    <script>
+        function triggerTroll() {
+            const user = document.getElementById('username').value.trim();
+            const btn = document.getElementById('claim-btn');
+            
+            if (user === "") {
+                const input = document.getElementById('username');
+                input.classList.add('shake');
+                input.placeholder = "Önce adını yaz lan!";
+                setTimeout(() => input.classList.remove('shake'), 500);
+                return;
+            }
+
+            // Yükleniyor efekti verelim ki inansın
+            btn.disabled = true;
+            btn.innerText = "Sorgulanıyor...";
+            btn.classList.add('opacity-50');
+
+            setTimeout(() => {
+                btn.innerText = "Gemler Gönderiliyor...";
+                setTimeout(() => {
+                    // Bomba patlıyor
+                    document.getElementById('promo-ui').style.display = 'none';
+                    document.getElementById('troll-ui').style.display = 'block';
+                    document.getElementById('main-container').style.borderColor = '#ef4444';
+                    document.body.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #4a4a4a 100%)';
+                }, 1200);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+
+```
